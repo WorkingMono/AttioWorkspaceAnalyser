@@ -104,4 +104,24 @@ export class AttioClient {
       return false;
     }
   }
+
+  async getRecord(objectSlug: string, recordId: string): Promise<any> {
+    try {
+      const response = await this.client.get(`/objects/${objectSlug}/records/${recordId}`);
+      return response.data.data;
+    } catch (error) {
+      console.error(`Error fetching record ${recordId} from ${objectSlug}:`, error);
+      throw new Error(`Failed to fetch record from Attio API`);
+    }
+  }
+
+  async updateRecord(objectSlug: string, recordId: string, data: any): Promise<any> {
+    try {
+      const response = await this.client.patch(`/objects/${objectSlug}/records/${recordId}`, data);
+      return response.data.data;
+    } catch (error) {
+      console.error(`Error updating record ${recordId}:`, error);
+      throw new Error(`Failed to update record in Attio API`);
+    }
+  }
 }
